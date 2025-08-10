@@ -1,0 +1,93 @@
+[
+  {
+    "id": 0,
+    "name": "Dark Magician",
+    "attribute": "Rock",
+    "image": "./src/assets/icons/bg-DarkMagician.png"
+  },
+  {
+    "id": 1,
+    "name": "Blue-Eyes White Dragon",
+    "attribute": "Paper",
+    "image": "./src/assets/icons/bg-BlueEyesDragon.png"
+  },
+  {
+    "id": 2,
+    "name": "Exodia the Forbidden One",
+    "attribute": "Scissors",
+    "image": "./src/assets/icons/bg-Exodia.png"
+  },
+  {
+    "id": 3,
+    "name": "Slifer the Sky Dragon",
+    "attribute": "Scissors",
+    "image": "./src/assets/icons/bg-SliferDragon.png"
+  },
+  {
+    "id": 4,
+    "name": "Obelisk the Tormentor",
+    "attribute": "Rock",
+    "image": "./src/assets/icons/bg-Obelisk.png"
+  },
+  {
+    "id": 5,
+    "name": "The Winged Dragon of Ra",
+    "attribute": "Scissors",
+    "image": "./src/assets/icons/bg-WingedDragonRa.png"
+  },
+  {
+    "id": 6,
+    "name": "Dark Magician Girl",
+    "attribute": "Paper",
+    "image": "./src/assets/icons/bg-DarkMagicianGirl.png"
+  },
+  {
+    "id": 7,
+    "name": "Red-Eyes Black Dragon",
+    "attribute": "Paper",
+    "image": "./src/assets/icons/bg-RedEyesDragon.png"
+  },
+  {
+    "id": 8,
+    "name": "Black Luster Soldier",
+    "attribute": "Scissors",
+    "image": "./src/assets/icons/bg-BlackLusterSoldier.png"
+  },
+  {
+    "id": 9,
+    "name": "Kuriboh",
+    "attribute": "Scissors",
+    "image": "./src/assets/icons/bg-Kuriboh.png"
+  },
+  {
+    "id": 10,
+    "name": "Summoned Skull",
+    "attribute": "Rock",
+    "image": "./src/assets/icons/bg-SummonedSkull.png"
+  },
+  {
+    "id": 11,
+    "name": "Jinzo",
+    "attribute": "Rock",
+    "image": "./src/assets/icons/bg-Jinzo.png"
+  },
+  {
+    "id": 12,
+    "name": "Stardust Dragon",
+    "attribute": "Paper",
+    "image": "./src/assets/icons/bg-StardustDragon.png"
+  },
+  {
+    "id": 13,
+    "name": "Cyber Dragon",
+    "attribute": "Paper",
+    "image": "./src/assets/icons/bg-CyberDragon.png"
+  },
+  {
+    "id": 14,
+    "name": "Buster Blader",
+    "attribute": "Rock",
+    "image": "./src/assets/icons/bg-BusterBlader.png"
+  }
+]
+

@@ -1,0 +1,200 @@
+/* === Cursor personalizado === */
+body {
+  cursor: url("../assets/cursor/yugicursor.png"), default;
+}
+
+button,
+a,
+img:hover,
+button:hover,
+a:hover {
+  cursor: url("../assets/cursor/yamiyugicursorGLOW.png"), auto;
+}
+
+/* === Vídeo de fundo === */
+.bg-video {
+  position: absolute;
+  z-index: -2;
+  width: 100vw; /* largura relativa à viewport */
+  height: 100vh; /* altura relativa à viewport */
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+.bg-video .video {
+  min-width: 100%;
+  min-height: 100%;
+  object-fit: cover;
+}
+
+.bg-video::after {
+  content: "";
+  position: absolute;
+  width: 100vw;
+  height: 100vh;
+  top: 0;
+  left: 0;
+  background: linear-gradient(
+    900deg,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.8) 50%,
+    rgba(0, 0, 0, 1) 100%
+  );
+}
+
+/* === Layout principal === */
+.container {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  height: 100vh;
+}
+
+/* === Coluna esquerda === */
+.left__container {
+  width: 35%;
+  min-width: 19rem; /* unidade relativa */
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+}
+
+.menu_avatar {
+  align-self: center;
+}
+
+/* === Coluna direita === */
+.right__container {
+  width: 65%;
+}
+
+/* === Molduras e caixas === */
+.frame {
+  border: 0.2rem solid #000000;
+  border-radius: 5px;
+}
+
+.score_box {
+  background-color: #ffffff;
+  padding: 2rem;
+}
+
+.card_details {
+  background-color: #ffffff;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 6rem;
+  width: 100%;
+}
+
+/* === Informações da carta === */
+#card-name,
+#card-attribute {
+  font-size: 0.75rem;
+}
+
+#card-image {
+  width: 200px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* === Container de cartas === */
+.card-box__container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.3rem;
+}
+
+/* === Versus === */
+.card-versus__container {
+  display: flex;
+  flex-direction: column;
+  justify-items: center;
+  align-items: center;
+  padding-top: 0.1rem;
+  height: 300px;
+}
+
+.versus-top,
+.versus-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.versus-bottom {
+  margin-top: 1rem;
+}
+
+#next-duel {
+  display: none;
+}
+
+/* === Cartas em campo === */
+.card-box {
+  display: flex;
+  height: 9rem;
+  width: 100%;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.card-infield {
+  height: 11.4rem;
+  width: 8rem;
+  border: #ffffff 1px solid;
+}
+
+/* === Efeito ao passar o mouse === */
+.card {
+  transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+  transform: scale(1.2);
+}
+
+/* === Responsividade para telas menores === */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .left__container,
+  .right__container {
+    width: 100%;
+  }
+
+  .card-box {
+    flex-wrap: wrap;
+    height: auto;
+  }
+
+  #card-image {
+    width: 150px;
+  }
+
+  .card-infield {
+    width: 100px;
+    height: 150px;
+  }
+
+  .score_box,
+  .card_details {
+    padding: 1rem;
+  }
+
+  .versus-bottom {
+    margin-top: 0.5rem;
+  }
+}

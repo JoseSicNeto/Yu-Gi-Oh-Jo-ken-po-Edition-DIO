@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- reset css -->
+    <link rel="stylesheet" href="./src/styles/reset.css" />
+
+    <!-- framework -->
+    <link rel="stylesheet" href="./src/styles/buttons.css" />
+    <link rel="stylesheet" href="./src/styles/containers_and_frames.css" />
+
+    <!-- fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- favicon -->
+    <link
+      rel="shortcut icon"
+      href="./src/assets/favicon/Favicon.ico"
+      type="image/x-icon"
+    />
+
+    <!-- main style css -->
+    <link rel="stylesheet" href="./src/styles/main.css" />
+
+    <title>Yu-Gi-Oh Jo-ken-po Edition</title>
+  </head>
+  <body>
+    <audio id="bgm" loop>
+      <source src="./src/assets/audios/egyptian_duel.mp3" type="audio/mp3" />
+    </audio>
+
+    <div class="bg-video" aria-hidden="true">
+      <video class="video" autoplay muted playsinline preload="metadata">
+        <source src="./src/assets/video/yugi.mp4" type="video/mp4" />
+        Seu navegador não suporta vídeo.
+      </video>
+    </div>
+
+    <main class="container">
+      <section class="left__container framed-golden-2">
+        <header class="score_box frame" aria-label="Placar">
+          <span id="score_points">Win : 0<br> Lose: 0</span>
+        </header>
+
+        <figure class="menu_avatar" aria-label="Avatar da carta selecionada">
+          <img id="card-image" />
+        </figure>
+
+        <section class="card_details frame" aria-label="Detalhes da carta">
+          <p id="card-name">Selecione</p>
+          <p id="card-attribute">uma carta</p>
+        </section>
+      </section>
+
+      <section class="right__container">
+        <section class="card-box__container">
+          <div id="computer-cards" class="card-box framed" aria-label="Cartas do computador"></div>
+
+          <section class="card-versus__container" aria-label="Campo de batalha">
+            <div class="versus-top">
+              <div class="card-infield">
+                <img id="player-card-field" height="180px" width="125px" alt="Carta do jogador no campo"/>
+              </div>
+              <img src="./src/assets/icons/millenium2.png" height="100px" alt="Símbolo Millennium" />
+              <div class="card-infield">
+                <img id="computer-card-field" height="180px" width="125px" alt="Carta do computador no campo" />
+              </div>
+            </div>
+            <div class="versus-bottom">
+              <button id="next-duel" class="rpgui-button" onclick="initializeGame()" ></button>
+            </div>
+          </section>
+
+          <div id="player-cards" class="card-box framed" aria-label="Cartas do jogador"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./src/scripts/engine.js" defer></script>
+  </body>
+</html>

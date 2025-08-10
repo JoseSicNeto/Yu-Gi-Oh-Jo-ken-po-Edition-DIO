@@ -1,0 +1,236 @@
+// === Estado e elementos ===
+const gameState = {
+  score: {
+    player: 0,
+    computer: 0,
+    display: document.getElementById("score_points"),
+  },
+  cardDetails: {
+    image: document.getElementById("card-image"),
+    name: document.getElementById("card-name"),
+    attribute: document.getElementById("card-attribute"),
+  },
+  battlefield: {
+    player: document.getElementById("player-card-field"),
+    computer: document.getElementById("computer-card-field"),
+  },
+  handZones: {
+    playerId: "player-cards",
+    playerBox: document.querySelector("#player-cards"),
+    computerId: "computer-cards",
+    computerBox: document.querySelector("#computer-cards"),
+  },
+  controls: { nextRoundBtn: document.getElementById("next-duel") },
+};
+
+const imagePath = "./src/assets/icons/";
+let cards = [];
+let roundLocked = false;
+
+const RULES = { rock: "scissors", paper: "rock", scissors: "paper" };
+const RESULT_LABELS = { win: "Ganhou", lose: "Perdeu", draw: "Empate" };
+const MOBILE_QUERY = "(max-width: 768px)";
+
+// === Carregamento de dados ===
+async function loadCardsData() {
+  if (cards.length) return cards;
+  const response = await fetch("./src/assets/data/characters.json");
+  cards = await response.json();
+  preloadImages(cards.map((c) => c.image));
+  return cards;
+}
+
+function preloadImages(urls) {
+  urls.forEach((src) => {
+    const img = new Image();
+    img.src = src;
+  });
+}
+
+// === Utilitários ===
+function isMobile() {
+  return window.matchMedia(MOBILE_QUERY).matches;
+}
+function getHandSize() {
+  return isMobile() ? 3 : 5;
+}
+function getRandomCardIndex() {
+  return Math.floor(Math.random() * cards.length);
+}
+function normalizeAttr(attr) {
+  return String(attr || "").toLowerCase();
+}
+
+// === Fluxo do duelo ===
+function startBattle(playerIdx) {
+  if (roundLocked) return;
+  roundLocked = true;
+
+  prepareBattlefield();
+
+  const computerIdx = getRandomCardIndex();
+  displayBattleCards(playerIdx, computerIdx);
+
+  const result = evaluateDuelByIndex(playerIdx, computerIdx);
+  finalizeBattle(result);
+}
+
+function evaluateDuelByIndex(playerIdx, computerIdx) {
+  const p = normalizeAttr(cards[playerIdx].attribute);
+  const c = normalizeAttr(cards[computerIdx].attribute);
+  if (p === c) return "draw";
+  return RULES[p] === c ? "win" : "lose";
+}
+
+// === UI helpers ===
+function prepareBattlefield() {
+  hideResultButton();
+  clearHands();
+  clearCardInfo();
+  showBattlefield();
+  clearBattlefield();
+  hideBattlefield();
+}
+
+function finalizeBattle(result) {
+  updateScore(result);
+  showResultButton(RESULT_LABELS[result]);
+  playDuelSound(result);
+}
+
+function displayBattleCards(playerIdx, computerIdx) {
+  gameState.battlefield.player.src = cards[playerIdx].image;
+  gameState.battlefield.computer.src = cards[computerIdx].image;
+  gameState.battlefield.player.alt = `Carta do jogador: ${cards[playerIdx].name}`;
+  gameState.battlefield.computer.alt = `Carta do computador: ${cards[computerIdx].name}`;
+}
+
+function previewCard(idx) {
+  const card = cards[idx];
+  gameState.cardDetails.image.src = card.image;
+  gameState.cardDetails.name.innerText = card.name;
+  gameState.cardDetails.attribute.innerText = `Atributo: ${card.attribute}`;
+  gameState.cardDetails.image.alt = `Pré-visualização: ${card.name}`;
+}
+
+function showBattlefield() {
+  gameState.battlefield.player.style.display = "block";
+  gameState.battlefield.computer.style.display = "block";
+}
+
+function hideBattlefield() {
+  gameState.battlefield.player.style.display = "none";
+  gameState.battlefield.computer.style.display = "none";
+}
+
+function showResultButton(txt) {
+  gameState.controls.nextRoundBtn.innerText = txt.toUpperCase();
+  gameState.controls.nextRoundBtn.style.display = "block";
+  gameState.controls.nextRoundBtn.onclick = () => {
+    roundLocked = false;
+    nextRound();
+  };
+}
+
+function hideResultButton() {
+  gameState.controls.nextRoundBtn.style.display = "none";
+}
+
+function clearCardInfo() {
+  gameState.cardDetails.image.src = "";
+  gameState.cardDetails.image.alt = "";
+  gameState.cardDetails.name.innerText = "Selecione";
+  gameState.cardDetails.attribute.innerText = "uma carta";
+}
+
+function clearHands() {
+  gameState.handZones.playerBox.replaceChildren();
+  gameState.handZones.computerBox.replaceChildren();
+}
+
+function updateScore(result) {
+  if (result === "win") gameState.score.player++;
+  if (result === "lose") gameState.score.computer++;
+  gameState.score.display.innerHTML = `Win : ${gameState.score.player}<br>Lose: ${gameState.score.computer}`;
+}
+
+function clearBattlefield() {
+  const { player, computer } = gameState.battlefield;
+  player.src = "";
+  player.alt = "";
+  computer.src = "";
+  computer.alt = "";
+}
+
+// === Cartas na mão ===
+function dealCardsToZone(count, zoneId) {
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < count; i++) {
+    const idx = getRandomCardIndex();
+    frag.appendChild(createCardElement(idx, zoneId));
+  }
+  document.getElementById(zoneId).appendChild(frag);
+}
+
+function createCardElement(cardIndex, zoneId) {
+  const card = document.createElement("img");
+  card.setAttribute("height", "100px");
+  card.setAttribute("src", `${imagePath}card-back.png`);
+  card.setAttribute("data-index", String(cardIndex));
+  card.classList.add("card");
+  card.alt =
+    zoneId === gameState.handZones.playerId
+      ? "Carta do jogador (virada para baixo)"
+      : "Carta do computador (virada para baixo)";
+
+  if (zoneId === gameState.handZones.playerId) {
+    card.addEventListener("click", () =>
+      startBattle(parseInt(card.dataset.index))
+    );
+    card.addEventListener("mouseover", () => previewCard(cardIndex));
+  }
+  return card;
+}
+
+// === Áudio ===
+function playDuelSound(result) {
+  if (result === "draw") return;
+  const sound = new Audio(`./src/assets/audios/${result}.wav`);
+  sound.volume = 0.8;
+  sound.play().catch(() => {});
+}
+
+function playBackgroundMusic() {
+  const bgm = document.getElementById("bgm");
+  bgm.volume = 0.25;
+  bgm.play().catch(() => {
+    const handler = () => {
+      bgm.play().finally(() => document.removeEventListener("click", handler));
+    };
+    document.addEventListener("click", handler, { once: true });
+  });
+}
+
+// === Inicialização ===
+function initializeGame() {
+  hideBattlefield();
+  hideResultButton();
+  const handSize = getHandSize();
+  dealCardsToZone(handSize, gameState.handZones.playerId);
+  dealCardsToZone(handSize, gameState.handZones.computerId);
+  playBackgroundMusic();
+}
+
+function nextRound() {
+  prepareBattlefield();
+  const handSize = getHandSize();
+  dealCardsToZone(handSize, gameState.handZones.playerId);
+  dealCardsToZone(handSize, gameState.handZones.computerId);
+}
+
+async function init() {
+  await loadCardsData();
+  initializeGame();
+}
+
+init();
